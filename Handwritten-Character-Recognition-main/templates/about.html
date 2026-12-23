@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}ScriptSense AI - About the Model{% endblock %}
+
+{% block content %}
+<div class="about-container container">
+    <div class="about-header">
+        <h1 class="about-title"><i class="fa-solid fa-circle-info"></i> About ScriptSense AI</h1>
+        <p class="about-subtitle">Understanding the technology behind handwritten digit and letter recognition.</p>
+    </div>
+
+    <div class="about-grid">
+        <!-- Deep Learning Model -->
+        <div class="about-card card-full">
+            <h2>The CNN Architecture</h2>
+            <p>
+                ScriptSense AI employs a <strong>Convolutional Neural Network (CNN)</strong> built with TensorFlow/Keras. CNNs are highly effective for image classification tasks as they learn spatial hierarchies of features automatically.
+            </p>
+            <div class="network-diagram-container">
+                <div class="net-block">
+                    <span class="block-title">Input</span>
+                    <span class="block-desc">28x28x1 Grayscale Image</span>
+                </div>
+                <div class="net-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="net-block accent-block">
+                    <span class="block-title">Conv Block 1</span>
+                    <span class="block-desc">2x Conv2D (32 filters) + MaxPool + Dropout</span>
+                </div>
+                <div class="net-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="net-block accent-block">
+                    <span class="block-title">Conv Block 2</span>
+                    <span class="block-desc">2x Conv2D (64 filters) + MaxPool + Dropout</span>
+                </div>
+                <div class="net-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="net-block accent-block">
+                    <span class="block-title">Conv Block 3</span>
+                    <span class="block-desc">Conv2D (128 filters) + MaxPool + Dropout</span>
+                </div>
+                <div class="net-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="net-block">
+                    <span class="block-title">Dense Layer</span>
+                    <span class="block-desc">256 Nodes + Batch Normalization + Dropout</span>
+                </div>
+                <div class="net-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="net-block success-block">
+                    <span class="block-title">Output Layer</span>
+                    <span class="block-desc">47 Class Softmax (Digits + Letters)</span>
+                </div>
+            </div>
+            <p class="mt-4">
+                By nesting multiple convolutional operations, the network learns to detect basic edges in early layers, simple strokes and corners in middle layers, and complete shapes (characters) in deep layers.
+            </p>
+        </div>
+
+        <!-- The Dataset -->
+        <div class="about-card">
+            <h2>EMNIST Balanced Dataset</h2>
+            <p>
+                Standard MNIST is limited to digits 0-9. To support letters, we utilize the <strong>EMNIST (Extended MNIST) Balanced</strong> dataset.
+            </p>
+            <ul>
+                <li><strong>Total Samples:</strong> 131,600 character images</li>
+                <li><strong>Training Set:</strong> 112,800 images</li>
+                <li><strong>Testing Set:</strong> 18,800 images</li>
+                <li><strong>Classes:</strong> 47 balanced categories</li>
+            </ul>
+            <p class="warning-text">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Merged Letters:</strong> Because many uppercase and lowercase characters are identical in handwritten script, EMNIST merges the following letters: 
+                <span class="tag">C</span> <span class="tag">I</span> <span class="tag">J</span> <span class="tag">K</span> <span class="tag">L</span> <span class="tag">M</span> <span class="tag">O</span> <span class="tag">P</span> <span class="tag">S</span> <span class="tag">U</span> <span class="tag">V</span> <span class="tag">W</span> <span class="tag">X</span> <span class="tag">Y</span> <span class="tag">Z</span>. 
+                They map directly to their uppercase representation.
+            </p>
+        </div>
+
+        <!-- Preprocessing Pipeline -->
+        <div class="about-card">
+            <h2>Preprocessing Workflow</h2>
+            <p>
+                To achieve accurate recognition on user drawings and scans, the preprocessing must replicate the EMNIST dataset distribution. Our OpenCV pipeline runs the following steps:
+            </p>
+            <ol class="ordered-list">
+                <li><strong>Grayscale Conversion:</strong> Color images are converted to single-channel matrices.</li>
+                <li><strong>Automatic Contrast Inversion:</strong> Scans of black ink on white paper are inverted so that characters appear white on black background.</li>
+                <li><strong>Bounding Box Cropping:</strong> Blank spacing around the margins is discarded to focus solely on the handwritten character.</li>
+                <li><strong>Aspect-Ratio Scale:</strong> The cropped bounding box is scaled to fit a 20x20 window, retaining its aspect ratio.</li>
+                <li><strong>Centering & Padding:</strong> The character is centered using gravity centering and padded to form a standard 28x28 grid.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

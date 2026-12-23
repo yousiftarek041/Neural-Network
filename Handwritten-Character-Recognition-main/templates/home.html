@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}ScriptSense AI - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title animate-fade-in">
+            Unlock Handwritten Text with <br>
+            <span class="gradient-text">ScriptSense AI</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-delayed">
+            A high-performance deep learning application designed to recognize handwritten digits and English characters using a Convolutional Neural Network (CNN).
+        </p>
+        <div class="hero-actions animate-fade-in-delayed">
+            <a href="{{ url_for('recognition') }}" class="btn btn-primary btn-large">
+                <i class="fa-solid fa-expand"></i> Launch Recognition Workspace
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-secondary btn-large">
+                <i class="fa-solid fa-circle-question"></i> How it Works
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section container">
+    <div class="section-header">
+        <h2>Key Capabilities</h2>
+        <p class="section-subtitle">Engineered for precise character detection and classification</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="card-icon"><i class="fa-solid fa-font"></i></div>
+            <h3>Alphanumeric Dataset</h3>
+            <p>Trained on the <strong>EMNIST Balanced</strong> dataset containing 47 balanced classes (Digits, Uppercase, and selected Lowercase letters).</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="card-icon"><i class="fa-solid fa-shapes"></i></div>
+            <h3>CNN Architecture</h3>
+            <p>Utilizes a multi-layered Convolutional Neural Network (CNN) with Batch Normalization, Max Pooling, and Dropout layers for robust feature extraction.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3>Advanced Preprocessing</h3>
+            <p>Features aspect-ratio preserving cropping, center-of-mass centering, and automatic contrast inversion via OpenCV to match EMNIST test criteria.</p>
+        </div>
+    </div>
+</div>
+
+<div class="interactive-steps container">
+    <div class="section-header">
+        <h2>Interactive Workspace</h2>
+        <p class="section-subtitle">Two flexible ways to test the neural network</p>
+    </div>
+    
+    <div class="steps-grid">
+        <div class="step-box">
+            <span class="step-num">1</span>
+            <h3>Interactive Drawing Pad</h3>
+            <p>Draw any character (digit or letter) directly on the screen using your mouse or touch device, and witness real-time AI recognition.</p>
+        </div>
+        <div class="step-box">
+            <span class="step-num">2</span>
+            <h3>Image File Upload</h3>
+            <p>Upload a photo or scan of your handwritten characters in PNG, JPG, or JPEG formats. The AI handles cropping and classification automatically.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

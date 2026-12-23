@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}ScriptSense AI - Recognition Workspace{% endblock %}
+
+{% block content %}
+<div class="workspace-container container">
+    <div class="workspace-header">
+        <h1 class="workspace-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Recognition Workspace</h1>
+        <p class="workspace-subtitle">Draw directly on the digital pad or upload an image file of your handwritten character.</p>
+    </div>
+
+    <div class="workspace-layout">
+        <!-- Interactive Panel (Left Column) -->
+        <div class="panel interactive-panel">
+            <div class="tabs-header">
+                <button class="tab-btn active" id="tab-draw-btn" onclick="switchTab('draw')">
+                    <i class="fa-solid fa-signature"></i> Draw Character
+                </button>
+                <button class="tab-btn" id="tab-upload-btn" onclick="switchTab('upload')">
+                    <i class="fa-solid fa-file-arrow-up"></i> Upload Image
+                </button>
+            </div>
+
+            <!-- Drawing Tab -->
+            <div class="tab-content" id="tab-draw">
+                <div class="drawing-pad-container">
+                    <canvas id="drawing-pad" width="280" height="280"></canvas>
+                    <div class="canvas-instructions">Draw a single character inside this area</div>
+                </div>
+                <div class="controls-row">
+                    <button class="btn btn-danger" id="clear-btn">
+                        <i class="fa-solid fa-eraser"></i> Clear Canvas
+                    </button>
+                    <button class="btn btn-success" id="predict-draw-btn">
+                        <i class="fa-solid fa-microchip"></i> Analyze Drawing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div class="tab-content hidden" id="tab-upload">
+                <div class="upload-dropzone" id="dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <p class="drop-text">Drag & drop image here, or <span>browse file</span></p>
+                    <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+                    <div class="preview-container hidden" id="preview-container">
+                        <img src="" alt="Preview" id="upload-preview">
+                    </div>
+                </div>
+                <div class="controls-row">
+                    <button class="btn btn-danger" id="reset-upload-btn" disabled>
+                        <i class="fa-solid fa-trash-can"></i> Remove Image
+                    </button>
+                    <button class="btn btn-success" id="predict-upload-btn" disabled>
+                        <i class="fa-solid fa-microchip"></i> Analyze Image
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Panel (Right Column) -->
+        <div class="panel result-panel">
+            <div class="panel-header">
+                <h2>Analysis Results</h2>
+            </div>
+            
+            <div class="result-placeholder" id="result-placeholder">
+                <div class="placeholder-icon">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <p>Awaiting input...</p>
+                <span class="subtext">Draw on the pad or upload a file and click analyze.</span>
+            </div>
+
+            <div class="result-display hidden" id="result-display">
+                <div class="character-display-wrapper">
+                    <div class="char-box" id="result-char">-</div>
+                    <div class="char-label">Predicted Character</div>
+                </div>
+
+                <div class="metric-container">
+                    <div class="metric-header">
+                        <span>Confidence Score</span>
+                        <span id="result-confidence-val">0%</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill" id="result-confidence-bar"></div>
+                    </div>
+                </div>
+
+                <div class="preprocessed-preview-box">
+                    <h4>AI Perspective</h4>
+                    <p class="subtext">This is the normalized 28x28 grayscale representation processed by the neural network:</p>
+                    <div class="seen-image-container">
+                        <img id="result-seen-img" src="" alt="Preprocessed neural network input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-overlay hidden" id="loader">
+                <div class="loader-spinner"></div>
+                <p>Analyzing handwriting...</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
